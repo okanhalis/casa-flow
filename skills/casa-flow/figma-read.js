@@ -1,6 +1,7 @@
-// CASA: read a flow from a Figma frame as text (read-only). Run with use_figma; set FRAME_ID first.
+// CASA: read a flow from a Figma frame as text (read-only). Pass this text as use_figma's code; change only FRAME_ID.
 // Returns { boxes, edges, unknownKinds, duplicateTags, lines }. Boxes with no arrow get "→ ?" so the checker flags them.
-const FRAME_ID = '1:2';
+const FRAME_ID = 'SET_ME'; // the frame's node id, e.g. '5:127'
+if (FRAME_ID === 'SET_ME') return { error: 'set FRAME_ID to the frame node id from the link' };
 const root = await figma.getNodeByIdAsync(FRAME_ID);
 if (!root) return { error: `no node ${FRAME_ID}` };
 const KIND = { Condition: 'c', State: 's', Action: 'a' };

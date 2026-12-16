@@ -1,11 +1,11 @@
 # CASA in Figma
 
-Needs the Figma MCP connector. Load the Figma guidance it asks for before `use_figma` (the `figma-use` skill).
+Needs the Figma MCP connector. Load the `figma-use` skill before `use_figma`, and call `create_session` with the file key first; pass its `sessionId` on every Figma call.
 
 ## Read a flow (read-only)
 
-1. From `figma.com/design/<fileKey>/…?node-id=1-2`, the node is `1:2`.
-2. Run `${CLAUDE_SKILL_DIR}/figma-read.js` with `use_figma`, with `FRAME_ID` set to that node. Use it as it is; don't rewrite it.
+1. From `figma.com/design/<fileKey>/…?node-id=1-2`, the file key is `<fileKey>` and the node is `1:2`.
+2. Read `${CLAUDE_SKILL_DIR}/figma-read.js` and pass its whole text as `use_figma`'s `code`. Change only the `FRAME_ID` line to that node; leave the rest as it is.
 3. It finds boxes named `CASA/Box` or `Flow/Box`, whose variant gives the kind. It reads arrows as connectors, or as vectors named `Arrow C1-C2` / `Arrow S4-End`, and keeps each box's own tag.
 4. Check the result:
    - `unknownKinds > 0`: set those kinds from a screenshot.

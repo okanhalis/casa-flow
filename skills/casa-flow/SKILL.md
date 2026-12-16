@@ -1,7 +1,7 @@
 ---
 name: casa-flow
-description: Turn a story or feature into a user flow in CASA (Conditions, Actions, States) and check it. Use when the user asks for a user flow, asks what can happen in a feature (failures, timeouts, edge cases), mentions CASA, or shares a Figma link to CASA boxes. Not for code control flow or BPMN.
-allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/casa-lint.js *)
+description: Turns a story or feature into a checked CASA user flow (Conditions, Actions, States). Use for user flows, CASA, a Figma link to CASA boxes, or "what can go wrong" in a feature (failures, timeouts, edge cases). Not for code control flow or BPMN.
+allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/casa-lint.js" *)
 ---
 
 # CASA flow
@@ -31,20 +31,21 @@ a | A1 | Log in | → S2
 
 ## Write a flow
 
-1. Pick the start. If the story doesn't say, guess and mark it `(?)`.
+1. Pick the start. If the story doesn't say, guess.
 2. For each state, list what the user can do (actions), what the system may detect (conditions), and leaving (`end`).
 3. Close every path with `end` or a loop back.
 4. First pass: the main path and its failures. Rarer cases come later.
-5. Never invent product facts. Mark every guess `(?)`.
+5. Never invent product facts; mark every guess `(?)`.
+6. When adding to an earlier flow, keep its tags and number new boxes after them.
 
 Then run the checker as it is (don't read its source) and fix every ERROR:
 
 ```bash
-node ${CLAUDE_SKILL_DIR}/casa-lint.js <<'EOF'
+node "${CLAUDE_SKILL_DIR}/casa-lint.js" <<'EOF'
 …flow…
 EOF
 ```
 
 **Reply** with the flow in one code block, then numbered questions for the `(?)` boxes, naming their tags. Mention a WARN only if you keep it, in one line: why it is fine.
 
-Example reply: `${CLAUDE_SKILL_DIR}/example.md`. Figma: `${CLAUDE_SKILL_DIR}/figma.md`.
+If unsure of the reply's shape, read `${CLAUDE_SKILL_DIR}/example.md`. For a Figma link, or to draw in Figma, read `${CLAUDE_SKILL_DIR}/figma.md` first.

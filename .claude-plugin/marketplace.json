@@ -1,5 +1,6 @@
 {
   "name": "casa-flow",
+  "description": "CASA: user flows drawn as conditions, actions and states.",
   "owner": { "name": "Okan Halis", "url": "https://www.linkedin.com/in/okanhalis" },
   "plugins": [
     {

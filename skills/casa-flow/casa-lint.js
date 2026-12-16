@@ -3,9 +3,11 @@
 // Line format: kind | Tag | text | → T1 | T2      kind: c (condition), s (state), a (action); "end" closes a path.
 // Usage: node casa-lint.js flow.txt   or pipe the lines in.
 const fs = require('fs');
+const USAGE = 'Usage: node casa-lint.js flow.txt  (or pipe the flow in)';
+if (/^(-h|--help)$/.test(process.argv[2] || '')) { console.log(USAGE); process.exit(0); }
 let src;
 try { src = fs.readFileSync(process.argv[2] || 0, 'utf8'); }
-catch (e) { console.log(`ERROR cannot read ${process.argv[2] || 'stdin'}\nUsage: node casa-lint.js flow.txt  (or pipe the flow in)`); process.exit(2); }
+catch (e) { console.log(`ERROR cannot read ${process.argv[2] || 'stdin'}\n${USAGE}`); process.exit(2); }
 const out = []; const say = (lvl, msg) => out.push(`${lvl} ${msg}`);
 const N = [], by = {};
 src.split('\n').forEach((raw, i) => {
