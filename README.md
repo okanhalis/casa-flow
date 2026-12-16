@@ -1,0 +1,63 @@
+# CASA
+
+**Draw any user flow with three kinds of box: conditions, actions and states. Or tell an AI agent the story, and it draws the flow for you.**
+
+One moment in a product can go more ways than anyone can keep in mind at once. A sign-in can succeed, fail, time out, or hit an expired link. Each of these ways is a case, and a case nobody drew is one that users meet first.
+
+CASA, short for Conditions, Actions, States, draws every flow with three kinds of box, so each case gets its own path. It reads a flow as communication between two sides, here a user and a system.
+
+| Box | Is | Example |
+|---|---|---|
+| **Action** | What the user does. Hovering or inspecting to reveal something counts too. | "Try again" |
+| **State** | What the system shows: what the user sees, reads or hears, even what they feel, such as a phone's vibration. Each state offers the user's next actions. | "Loading: checking your details" |
+| **Condition** | An if-clause that starts a flow or decides which way it goes. | "If the link has expired" |
+
+A few rules keep a flow honest:
+
+- Two states or two actions never connect directly: the other side, or a condition, stands between them.
+- A state can offer several actions; each action leads to one next step, unless conditions decide.
+- A branch the system decides is drawn as a condition, one path per outcome.
+- Waits, failures, timeouts and retries are all drawn: a wait is a state, time is a condition, a retry loops back.
+- A flow may end, and "End" is drawn too.
+
+A flow doesn't have to be complete at once. Draw it rough but end to end, then fill its gaps in later passes, most important first.
+
+## Try it
+
+The `casa-flow` folder is a skill: instructions an AI agent follows. It is made with Claude and tested with Claude Code.
+
+1. **Install it.** Copy the `casa-flow` folder into `~/.claude/skills/`.
+2. **Tell it a story.** For example: *"Draw a login and sign-up flow in CASA."*
+3. **Get the flow back** as text, one box per line, checked against the rules by `casa-lint.js` (needs Node.js).
+4. **Grow it.** *"Add a forgotten password and email verification."*
+5. **Draw it in Figma** (optional, needs the Figma connector). The skill draws boxes and arrows in a Figma file, in the style of the CASA style file. Duplicate that file and change its box component, and your flows have a style of your own.
+
+> Job: the link to the public CASA style file in Figma (view link; Figma Community later)
+
+See [`examples/login-signup.md`](examples/login-signup.md) for a full run: the request, the flow that came back (41 boxes), and the checker's output.
+
+The text form looks like this:
+
+```
+c | C1 | When the app opens and no one is signed in | → S1
+s | S1 | Welcome: log in or sign up | → A1 | A2
+a | A1 | Log in | → S2
+```
+
+## Version
+
+**v0.1.** CASA is developed by experiment, so this version is updated over time. See [`CHANGELOG.md`](CHANGELOG.md).
+
+Next, I want a story to go in and a flow *and* a working prototype to come out. It has been tried and is still in the making.
+
+## Join in
+
+If you try it, tell me how you used it in this repo's [Discussions](../../discussions), or reach out directly on [LinkedIn](https://www.linkedin.com/in/okanhalis) if you can't share it openly. If you want to improve CASA, or start something new with it, I'd like to work on it with you.
+
+> Job: turn on Discussions when the repo is created
+
+CASA is a framework by Okan Halis, used for years with design, engineering, product and QA teams.
+
+## Licence
+
+[MIT](LICENSE)

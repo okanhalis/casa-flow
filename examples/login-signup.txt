@@ -1,0 +1,41 @@
+c | C1 | When the app opens and no one is signed in | → S1
+s | S1 | Welcome: log in or sign up | → A1 | A2
+a | A1 | Log in | → S2
+s | S2 | Log in form: email and password | → A3 | A9 | A4
+a | A3 | Submit | → S3
+s | S3 | Loading: checking your details | → C2 | C3 | C4
+c | C2 | If the details are correct | → S4
+s | S4 | Home: signed in | → end
+c | C3 | If the email or password is wrong | → S5
+s | S5 | Log in form with error: wrong email or password | → A3 | A9 | A4
+a | A9 | Forgot password | → S11
+s | S11 | Reset form: enter your email | → A10
+a | A10 | Send reset link | → S12
+s | S12 | Message: check your email for a reset link | → C8 | C9
+c | C8 | If the user opens the link within 1 h (?) | → S13
+s | S13 | New password form | → A11
+a | A11 | Save new password | → S4
+c | C9 | If the link has expired | → S14
+s | S14 | Error: the link has expired | → A12
+a | A12 | Send a new link | → S12
+a | A4 | Sign up instead | → S7
+s | S7 | Sign up form: email and password | → A6
+a | A6 | Create account | → S8
+s | S8 | Loading: creating your account | → C5 | C6 | C7
+c | C5 | If the account is created | → S15
+s | S15 | Message: check your email to verify it | → C10 | A13 | C11
+c | C10 | If the user opens the verify link | → S4
+a | A13 | Resend email | → S15
+c | C11 | If the verify link has expired (?) | → S16
+s | S16 | Error: the link has expired | → A14
+a | A14 | Send a new link | → S15
+c | C6 | If the email is already registered | → S9
+s | S9 | Sign up form with error: email already in use | → A7 | A6
+a | A7 | Log in instead | → S2
+c | C7 | If no answer within 10 s (?) | → S10
+s | S10 | Error: could not connect | → A8
+a | A8 | Try again | → S8
+c | C4 | If no answer within 10 s (?) | → S6
+s | S6 | Error: could not connect | → A5
+a | A5 | Try again | → S3
+a | A2 | Sign up | → S7
