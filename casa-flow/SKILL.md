@@ -69,24 +69,26 @@ s | S6 | End of match: technical win | → end
 The user tells a story ("I forgot my password and want a new one") or describes a feature. Give back the flow in text form.
 
 1. **Find the starts.** Ask: on which screen, or after what event, does this begin? Write the start as a summing-up condition, or as a screen condition followed by an event condition (rule 7).
-2. **For every state, list what the user can do.** These are actions. If the user can ignore the state, say what happens: a time condition, or `end`.
+2. **For every state, list what the user can do.** These are actions. If the user can ignore the state, say what happens: a time condition, or `end`. A state may list `end` beside its actions (`→ A1 | end`).
 3. **For every place the system decides, waits or calls a server,** draw:
    - a wait state;
    - outcome conditions: success, failure, and a timeout "within N seconds";
-   - a retry action that loops back to the wait.
-4. **For every interruption that matters, draw its own start.** Examples: a connection drop, a second user, the app going to the background. Use mirrored flows when two people are affected.
+   - a retry action that loops back to the wait, where the user can retry. Where only the system can act (a restaurant that must accept an order), draw the timeout's outcome instead.
+4. **For every interruption that matters, draw its own start** (in a later pass, unless the story names it; see step 7). Examples: a connection drop, a second user, the app going to the background. Use mirrored flows when two people are affected.
 5. **Close every path** with `end`, or with a loop back to an entry condition.
-6. **Keep text short:** a state is what is shown, an action a verb, a condition an "if". Do not invent product facts. Where the story is silent, write the box and mark it `(?)`, then ask the user.
+6. **Keep text short:** a state is what is shown, an action a verb, a condition an "if". Do not invent product facts. Where the story is silent, write the box and mark it `(?)`. After the flow, list the `(?)` boxes as questions for the user in your reply.
 7. **Start rough, end to end.** A first pass may cover only the main path and its failures. Fill the gaps in later passes, most important first, when the user asks.
 8. **Check it** with job 2 before handing it over.
 
 ### 2. Check a flow against the rules
 
-Run the checker on the text form (needs Node.js). The path is relative to this skill's folder:
+Run the checker on the text form (needs Node.js), with the path to this skill's folder:
 
 ```bash
-node casa-lint.js flow.txt
+node ~/.claude/skills/casa-flow/casa-lint.js flow.txt
 ```
+
+The order of the lines does not matter to the checker.
 
 It finds:
 - **Errors:** S→S or A→A (rule 1); an action that branches to something other than conditions (rule 2); missing or dangling tags; a box with no next step.
