@@ -3,6 +3,6 @@
 ## v0.1 (December 2026)
 
 First public version.
-- The skill `casa-flow`: write a flow from a story, check it, read it from Figma, draw it in Figma.
+- The skill `casa-flow`: write a flow from a story and check it (`SKILL.md`); read it from Figma and draw it there (`figma.md`, `figma-read.js`, loaded only when needed).
 - `casa-lint.js`: checks a flow written as text against the rules.
 - Example: a login and sign-up flow, in two passes.

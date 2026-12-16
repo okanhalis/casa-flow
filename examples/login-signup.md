@@ -1,6 +1,6 @@
 # Example: login and sign-up
 
-A real run of the skill, in two passes. The flow was drawn in Figma by job 4 and read back to text by job 3. The checker's output is below.
+A real run of the skill, in two passes. The flow was drawn in Figma and read back to text with `casa-flow/figma-read.js`. The checker's output is below.
 
 ## The request
 
