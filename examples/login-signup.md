@@ -79,9 +79,8 @@ s | S10 | Error: could not connect | → A8
 a | A8 | Try again | → S8
 ```
 
-61 boxes: 17 conditions, 24 states, 20 actions; 1 start(s)
-- `WARN S19: the system branches here; check the conditions cover every case` Fine: "opened within 1 h" and "has expired" cover both outcomes of checking the reset link.
-- `WARN S22: the system branches here; check the conditions cover every case` Fine: "is valid" and "has expired" cover both outcomes of checking the verify link.
+- S19 has no "otherwise" branch, and needs none: "opened within 1 h" and "has expired" cover both outcomes of checking the reset link.
+- S22 likewise: "is valid" and "has expired" cover both outcomes of checking the verify link.
 
 Questions:
 1. C4, C7: how long before a sign-in or sign-up request counts as no answer? (10 s is a placeholder.)

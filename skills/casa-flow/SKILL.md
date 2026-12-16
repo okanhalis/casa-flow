@@ -6,23 +6,21 @@ allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/casa-lint.js *)
 
 # CASA flow
 
-A flow is a conversation. The system speaks in **states** (`s`: what it shows, says, or makes the user feel). The user answers in **actions** (`a`: what they do). **Conditions** (`c`: if-clauses) start the flow and decide where it goes.
+A flow is a conversation. The system speaks in **states** (`s`: what it shows, says or makes the user feel). The user answers in **actions** (`a`: what they do). **Conditions** (`c`: if-clauses) start the flow and decide where it goes.
 
 ## Rules
 
 1. Two states or two actions never connect directly.
-2. An action leads to one next step, unless conditions decide.
-3. What the system decides is a condition; what the user chooses is not.
-4. A flow starts with a condition about what happened, not a fixed fact.
-5. Every state has one thing to say.
-6. A flow may `end`.
-7. Two conditions may follow each other: "When on home" → "If the connection drops".
+2. An action leads to one next step; only conditions branch.
+3. What the system decides is a condition; what the user chooses is an action.
+4. Start with a condition about what happened: "When on home", then "If the connection drops".
+5. Each state says one thing.
 
-A wait is a state; time is a condition; a retry is an action looping back to the wait.
+Every wait is the same pattern: a wait state, then conditions for success, failure and "no answer within 10 s", and a retry action back to the wait where the user can retry.
 
 ## Text form
 
-One box per line, in one code block, no `|` inside the text. One `→`, then the next boxes:
+One box per line, in one code block, no `|` inside the text:
 
 ```
 kind | Tag | text | → Next1 | Next2
@@ -33,14 +31,13 @@ a | A1 | Log in | → S2
 
 ## Write a flow
 
-1. Pick the start. If the story doesn't say, guess.
-2. For each state, list what the user can do, including leaving (`end`).
-3. For each wait or server call: a wait state, then success, failure and "no answer within 10 s". Add a retry where the user can retry.
-4. Close every path with `end` or a loop back.
-5. First pass: the main path and its failures. Rarer cases come later.
-6. Never invent product facts. Mark every guess `(?)`.
+1. Pick the start. If the story doesn't say, guess and mark it `(?)`.
+2. For each state, list what the user can do (actions), what the system may detect (conditions), and leaving (`end`).
+3. Close every path with `end` or a loop back.
+4. First pass: the main path and its failures. Rarer cases come later.
+5. Never invent product facts. Mark every guess `(?)`.
 
-Check it, then fix every ERROR. Run the checker as it is; don't read its source:
+Then run the checker as it is (don't read its source) and fix every ERROR:
 
 ```bash
 node ${CLAUDE_SKILL_DIR}/casa-lint.js <<'EOF'
@@ -48,6 +45,6 @@ node ${CLAUDE_SKILL_DIR}/casa-lint.js <<'EOF'
 EOF
 ```
 
-Reply with: the flow in one code block; the checker's last line, plus each kept WARN quoted with why it is fine; numbered questions for the `(?)` boxes, naming their tags.
+**Reply** with the flow in one code block, then numbered questions for the `(?)` boxes, naming their tags. Mention a WARN only if you keep it, in one line: why it is fine.
 
-For a full reply, see `${CLAUDE_SKILL_DIR}/example.md`. For Figma, read `${CLAUDE_SKILL_DIR}/figma.md`.
+Example reply: `${CLAUDE_SKILL_DIR}/example.md`. Figma: `${CLAUDE_SKILL_DIR}/figma.md`.

@@ -18,8 +18,6 @@ s | S5 | Error: could not connect | → A2 | end
 a | A2 | Try again | → S2
 ```
 
-11 boxes: 4 conditions, 5 states, 2 actions; 1 start(s)
-
 Questions:
 1. C1: Does the flow start when the app opens, or from a "Log in" button?
 2. C4: How long before the request counts as no answer?

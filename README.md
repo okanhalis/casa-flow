@@ -17,14 +17,12 @@ CASA, short for Conditions, Actions, States, draws every flow with three kinds o
 The rules (the checker cites them by number):
 
 1. Two states or two actions never connect directly.
-2. A state may offer several actions. An action leads to one next step, unless conditions decide.
-3. A branch the system or the circumstances decide is a condition, one path per outcome. When the user chooses, no condition is needed.
-4. A condition that sums up what happened can start a flow ("Three days without a login"). A fixed fact cannot ("If the user is new").
-5. Every state has one thing to say.
-6. A flow may end, and "end" is drawn too.
-7. Two conditions may follow each other: "When" says where the flow starts, "If" what happened there.
+2. An action leads to one next step; only conditions branch.
+3. What the system decides is a condition; what the user chooses is an action.
+4. Start with a condition about what happened: "When on home", then "If the connection drops".
+5. Each state says one thing.
 
-Waits, failures, timeouts and retries are all drawn: a wait is a state, time is a condition, a retry loops back.
+A flow may end, and "end" is drawn too. Waits, failures, timeouts and retries are all drawn: a wait is a state, time is a condition, a retry loops back.
 
 A flow doesn't have to be complete at once. Draw it rough but end to end, then fill its gaps in later passes, most important first.
 

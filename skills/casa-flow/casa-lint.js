@@ -28,7 +28,7 @@ const kindOf = t => t === 'end' ? 'end' : by[t] && by[t].kind;
 const parents = t => N.filter(n => n.to.includes(t));
 const dangling = new Set();
 for (const n of N) {
-  if (!n.to.length) say('ERROR', `${n.tag} has no next step; write "→ end" if the flow stops here (rule 6)`);
+  if (!n.to.length) say('ERROR', `${n.tag} has no next step; write "→ end" if the flow stops here`);
   for (const t of n.to) {
     if (t !== 'end' && !by[t]) { say('ERROR', `${n.tag} → ${t}: no box ${t}`); dangling.add(n.tag); continue; }
     const k = kindOf(t);
