@@ -1,5 +1,5 @@
 ---
-name: casa-flow
+name: flow
 description: Turns a story or feature into a checked CASA user flow (Conditions, Actions, States). Use for user flows, CASA, a Figma link to CASA boxes, or "what can go wrong" in a feature (failures, timeouts, edge cases). Not for code control flow or BPMN.
 allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/casa-lint.js" *)
 ---

@@ -4,7 +4,7 @@
   "owner": { "name": "Okan Halis", "url": "https://www.linkedin.com/in/okanhalis" },
   "plugins": [
     {
-      "name": "casa-flow",
+      "name": "casa",
       "source": "./",
       "description": "Turn a story into a user flow drawn with conditions, actions and states, checked against the CASA rules."
     }

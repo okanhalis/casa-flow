@@ -31,7 +31,7 @@ A flow doesn't have to be complete at once. Draw it rough but end to end, then f
 In Claude Code:
 
 ```
-/plugin install casa-flow --marketplace okanhalis/casa-flow
+/plugin install casa --marketplace okanhalis/casa-flow
 ```
 
 Then start a new session, or run `/reload-plugins`.
@@ -40,16 +40,16 @@ On older Claude Code versions, add the marketplace first:
 
 ```
 /plugin marketplace add okanhalis/casa-flow
-/plugin install casa-flow@casa-flow
+/plugin install casa@casa-flow
 ```
 
-To update: `claude plugin update casa-flow@casa-flow`. If you copied the skill by hand before, delete that copy so only one is loaded.
+To update: `claude plugin update casa@casa-flow`. If you copied the skill by hand before, delete that copy so only one is loaded.
 
 <details><summary>Without the plugin system</summary>
 
 ```
 git clone https://github.com/okanhalis/casa-flow
-cp -r casa-flow/skills/casa-flow ~/.claude/skills/
+cp -r casa-flow/skills/flow ~/.claude/skills/casa-flow
 ```
 
 Other agents that read `SKILL.md` skills can load the same folder (untested).
@@ -57,7 +57,7 @@ Other agents that read `SKILL.md` skills can load the same folder (untested).
 
 ## Use
 
-Ask in your own words; the skill picks it up:
+Ask in your own words, or type `/casa:flow`:
 
 ```
 Draw a login and sign-up flow in CASA.

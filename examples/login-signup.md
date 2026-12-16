@@ -93,7 +93,7 @@ Questions:
 ## The checker
 
 ```
-$ node skills/casa-flow/casa-lint.js examples/login-signup.txt
+$ node skills/flow/casa-lint.js examples/login-signup.txt
 WARN S19: the system branches here; check the conditions cover every case (an "otherwise" branch)
 WARN S22: the system branches here; check the conditions cover every case (an "otherwise" branch)
 61 boxes: 17 conditions, 24 states, 20 actions; 1 start(s)
