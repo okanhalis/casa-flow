@@ -1,0 +1,10 @@
+{
+  "name": "casa-flow",
+  "version": "0.1.0",
+  "description": "Turn a story into a user flow drawn with three kinds of box: conditions, actions and states. Checked against the CASA rules; optionally read and drawn in Figma.",
+  "author": { "name": "Okan Halis", "url": "https://www.linkedin.com/in/okanhalis" },
+  "homepage": "https://github.com/okanhalis/casa-flow",
+  "repository": "https://github.com/okanhalis/casa-flow",
+  "license": "MIT",
+  "keywords": ["ux", "user-flow", "design", "casa", "figma"]
+}

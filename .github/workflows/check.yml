@@ -9,4 +9,4 @@ jobs:
         with:
           node-version: 20
       - name: Every example flow passes the checker
-        run: for f in examples/*.txt; do echo "== $f"; node casa-flow/casa-lint.js "$f"; done
+        run: for f in examples/*.txt; do echo "== $f"; node skills/casa-flow/casa-lint.js "$f"; done

@@ -5,7 +5,7 @@ Needs the Figma MCP connector. Load the Figma guidance it asks for before `use_f
 ## Read a flow (read-only)
 
 1. From `figma.com/design/<fileKey>/…?node-id=1-2`, the node is `1:2`.
-2. Run `figma-read.js` (in this folder) with `use_figma`, with `FRAME_ID` set to that node.
+2. Run `${CLAUDE_SKILL_DIR}/figma-read.js` with `use_figma`, with `FRAME_ID` set to that node. Use it as it is; don't rewrite it.
 3. It finds boxes named `CASA/Box` or `Flow/Box`, whose variant gives the kind. It reads arrows as connectors, or as vectors named `Arrow C1-C2` / `Arrow S4-End`, and keeps each box's own tag.
 4. Check the result:
    - `unknownKinds > 0`: set those kinds from a screenshot.

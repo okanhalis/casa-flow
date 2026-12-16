@@ -1,6 +1,7 @@
 ---
 name: casa-flow
 description: Turn a story or feature into a user flow in CASA (Conditions, Actions, States) and check it. Use when the user asks for a user flow, asks what can happen in a feature (failures, timeouts, edge cases), mentions CASA, or shares a Figma link to CASA boxes. Not for code control flow or BPMN.
+allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/casa-lint.js *)
 ---
 
 # CASA flow
@@ -39,14 +40,14 @@ a | A1 | Log in | → S2
 5. First pass: the main path and its failures. Rarer cases come later.
 6. Never invent product facts. Mark every guess `(?)`.
 
-Check it with the checker in this folder, then fix every ERROR:
+Check it, then fix every ERROR. Run the checker as it is; don't read its source:
 
 ```bash
-node <this folder>/casa-lint.js <<'EOF'
+node ${CLAUDE_SKILL_DIR}/casa-lint.js <<'EOF'
 …flow…
 EOF
 ```
 
 Reply with: the flow in one code block; the checker's last line, plus each kept WARN quoted with why it is fine; numbered questions for the `(?)` boxes, naming their tags.
 
-For Figma, read `figma.md`.
+For a full reply, see `${CLAUDE_SKILL_DIR}/example.md`. For Figma, read `${CLAUDE_SKILL_DIR}/figma.md`.
