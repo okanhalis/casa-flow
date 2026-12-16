@@ -43,8 +43,8 @@ Tags are the kind letter and a number (C1, S2, A3), numbered per kind in reading
 ## Write a flow from a story
 
 1. **Start.** Decide where it begins: a summing-up condition, or "When <screen>" followed by "If <event>". If the story doesn't say, guess and mark it `(?)`.
-2. **Each state:** list what the user can do. If they can leave or ignore it, draw that too (`end` may sit beside actions).
-3. **Each wait or server call:** a wait state; then conditions for success, failure, and "no answer within 10 s (?)". Failure and timeout may share one error state. Add a retry action where the user can retry.
+2. **Each state:** list what the user can do. If they can leave or ignore it, draw that too: `end` may sit beside actions or conditions.
+3. **Each wait or server call:** a wait state; then conditions for success, failure, and "no answer within 10 s (?)". Failure and timeout may share one error state when the user sees the same message (rule 5); otherwise give each its own. Add a retry action where the user can retry.
 4. **Close every path** with `end`, or with a loop back to an entry.
 5. **First pass:** the main path and its failures. Interruptions (connection drop, app in background) and rarer cases come in later passes, unless the story names them.
 6. **Never invent product facts.** Where the story is silent, write the box and mark it `(?)`.
@@ -61,8 +61,8 @@ Fix every ERROR. Read each WARN and keep it only if you can say why it is fine. 
 
 **Reply with exactly:**
 1. the flow in one code block;
-2. the checker's last line, and one line per WARN you kept, saying why;
-3. a numbered list of questions, one per `(?)` box, each naming its tag.
+2. the checker's last line, then each WARN you kept, quoted, with why it is fine;
+3. a numbered list of questions for the `(?)` boxes, each naming its tags; boxes that raise the same question share one.
 
 ## Figma
 

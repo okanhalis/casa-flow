@@ -19,7 +19,7 @@ Needs the Figma MCP connector. Load the Figma guidance it asks for before `use_f
 
 1. **Write and check the text form first** (SKILL.md).
 2. **Style.**
-   - If the file has the CASA style file's `CASA/Box` component set, use instances: set `Kind` (State, Action, Condition), `Tag` and `Label`. Load the box's fonts first.
+   - If the file has a `CASA/Box` component set, use instances: set `Kind` (State, Action, Condition), `Tag` and `Label`. Load the box's fonts first.
    - Otherwise build each box as a vertical auto-layout frame: a coloured header (kind and tag) over a label (`textAutoResize = 'HEIGHT'`). Colours: Condition `#9b45c4` (dashed stroke), State `#1f9d60`, Action `#d9772b`.
 3. **Layout.** Left to right, one column per step, branches stacked, start conditions in the left column. Put "End" pills under or beside the last box.
 4. **Arrows are vectors.** `figma.createConnector` does not exist in design files.

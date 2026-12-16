@@ -30,15 +30,13 @@ A flow doesn't have to be complete at once. Draw it rough but end to end, then f
 
 The `casa-flow` folder is a skill: instructions an AI agent follows. It is made with Claude and tested with Claude Code.
 
-1. **Install it.** Copy the `casa-flow` folder into `~/.claude/skills/`.
+1. **Install it.** In Claude Code, copy the `casa-flow` folder into `~/.claude/skills/`. Other agents that read `SKILL.md` skills can load the same folder (untested).
 2. **Tell it a story.** For example: *"Draw a login and sign-up flow in CASA."*
 3. **Get the flow back** as text, one box per line, checked against the rules by `casa-lint.js` (needs Node.js), with a question for every guess it marked `(?)`.
 4. **Grow it.** *"Add a forgotten password and email verification."*
-5. **Draw it in Figma** (optional, needs the Figma connector). The skill draws boxes and arrows in a Figma file, in the style of the CASA style file. Duplicate that file and change its box component, and your flows have a style of your own.
+5. **Draw it in Figma** (optional, needs the Figma connector). The skill draws the boxes and arrows in a new page or file, and can read a drawn flow back as text. For a style of your own, add a component set named `CASA/Box` (properties `Kind`, `Tag`, `Label`) to your file, and the skill uses it.
 
-> Job: the link to the public CASA style file in Figma (view link; Figma Community later)
-
-See [`examples/login-signup.md`](examples/login-signup.md) for a full run: the request, the flow that came back (41 boxes), and the checker's output.
+See [`examples/login-signup.md`](examples/login-signup.md) for a full run in three passes: from one request to a 61-box flow, with the checker's output and the questions the skill asked back.
 
 The text form looks like this:
 
@@ -61,8 +59,6 @@ Next, I want a story to go in and a flow *and* a working prototype to come out. 
 ## Join in
 
 If you try it, tell me how you used it in this repo's [Discussions](https://github.com/okanhalis/casa-flow/discussions), or reach out directly on [LinkedIn](https://www.linkedin.com/in/okanhalis) if you can't share it openly. If you want to improve CASA, or start something new with it, I'd like to work on it with you.
-
-> Job: turn on Discussions when the repo is created
 
 CASA is a framework by Okan Halis, used for years with design, engineering, product and QA teams.
 
