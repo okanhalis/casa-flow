@@ -30,7 +30,7 @@ A flow doesn't have to be complete at once. Draw it rough but end to end, then f
 
 You need [Claude Code](https://code.claude.com) and [Node.js](https://nodejs.org) (the checker runs on Node). The Figma connector is only needed to draw or read flows in Figma.
 
-Commands starting with `/plugin` are typed inside a Claude Code session. Commands starting with `claude plugin` are typed in a terminal. Both do the same thing.
+Commands starting with `/plugin` are typed inside a Claude Code session. Commands starting with `claude plugin` are typed in a terminal.
 
 **From GitHub**, inside Claude Code:
 
@@ -54,7 +54,7 @@ claude plugin marketplace add ~/casa-flow
 claude plugin install casa@casa-flow
 ```
 
-Then start a new session. Keep the folder where it is after installing. To update, replace the folder with the new version and start a new session.
+Then start a new session. Claude Code reads the plugin from this folder, so keep it where it is: if you move or delete it, the plugin stops loading. To update, put the new version's files in the same folder, then start a new session or run `/reload-plugins`.
 
 You can also just open Claude Code in the folder and say "set this up so I can use it".
 
