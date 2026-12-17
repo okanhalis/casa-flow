@@ -28,7 +28,11 @@ A flow doesn't have to be complete at once. Draw it rough but end to end, then f
 
 ## Install
 
-In Claude Code:
+You need [Claude Code](https://code.claude.com) and [Node.js](https://nodejs.org) (the checker runs on Node). The Figma connector is only needed to draw or read flows in Figma.
+
+Commands starting with `/plugin` are typed inside a Claude Code session. Commands starting with `claude plugin` are typed in a terminal. Both do the same thing.
+
+**From GitHub**, inside Claude Code:
 
 ```
 /plugin install casa --marketplace okanhalis/casa-flow
@@ -43,7 +47,20 @@ On older Claude Code versions, add the marketplace first:
 /plugin install casa@casa-flow
 ```
 
-To update: `claude plugin update casa@casa-flow`. If you copied the skill by hand before, delete that copy so only one is loaded.
+**From a downloaded folder** (a zip someone sent you, no GitHub needed): put the folder somewhere it can stay, such as `~/casa-flow`, then in a terminal:
+
+```
+claude plugin marketplace add ~/casa-flow
+claude plugin install casa@casa-flow
+```
+
+Then start a new session. Keep the folder where it is after installing. To update, replace the folder with the new version and start a new session.
+
+You can also just open Claude Code in the folder and say "set this up so I can use it".
+
+To update a GitHub install: `claude plugin update casa@casa-flow`. If you copied the skill by hand before, delete that copy so only one is loaded.
+
+To use CASA you only need `skills/flow/`. The rest of the repo is for its development: `examples/`, `evals/` (tests), `.github/` (the GitHub check) and `CHANGELOG.md`.
 
 <details><summary>Without the plugin system</summary>
 
