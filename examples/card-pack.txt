@@ -1,0 +1,11 @@
+c | C1 | When the user has an unopened surprise box (?) | → S1
+s | S1 | Surprise box: tap to open | → A1 | end
+a | A1 | Open the box | → S2
+s | S2 | The surprise box opens | → then S3
+s | S3 | A card pack: 2 rare and 3 common cards | → then S4
+s | S4 | Rare card 1 opens | → then S5
+s | S5 | Rare card 2 opens | → then S6
+s | S6 | The 3 common cards open (?) | → then S7
+s | S7 | All 5 cards side by side: collect | → A2
+a | A2 | Collect the cards | → S8
+s | S8 | Cards added to the collection | → end

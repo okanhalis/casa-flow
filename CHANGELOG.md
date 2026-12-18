@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Rule 1: two states may connect as a story step, when the UI plays them one after another (a box opens, then the cards inside). Write it `→ then S3`; the checker accepts it only between two states, as the state's only next step. Two actions still never connect.
+- Rule 3 reads "what the person does is an action".
+- New example `examples/card-pack.txt`: a surprise box opens into a card pack, card by card.
+- README: how to check Node and Claude Code are installed, a folder somewhere other than `~/casa-flow`, how to start a new session, how to run the checker by hand.
+
 ## v0.1 (December 2026)
 
 First public version.

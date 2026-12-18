@@ -10,9 +10,9 @@ A flow is a conversation. The system speaks in **states** (`s`: what it shows, s
 
 ## Rules
 
-1. Two states or two actions never connect directly.
+1. Two actions never connect directly. Two states connect only as a story step, when the UI plays them one after another (a box opens, then the cards inside): write `→ then S3`, as its only next step.
 2. An action leads to one next step; only conditions branch.
-3. What the system decides is a condition; what the user chooses is an action.
+3. What the system decides is a condition; what the person does is an action.
 4. Start with a condition about what happened: "When on home", then "If the connection drops".
 5. Each state says one thing.
 

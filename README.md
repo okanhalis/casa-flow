@@ -16,9 +16,9 @@ CASA, short for Conditions, Actions, States, draws every flow with three kinds o
 
 The rules (the checker cites them by number):
 
-1. Two states or two actions never connect directly.
+1. Two actions never connect directly. Two states connect only as a story step, when the UI plays them one after another (a box opens, then the cards inside); the arrow is written `→ then S3`.
 2. An action leads to one next step; only conditions branch.
-3. What the system decides is a condition; what the user chooses is an action.
+3. What the system decides is a condition; what the person does is an action.
 4. Start with a condition about what happened: "When on home", then "If the connection drops".
 5. Each state says one thing.
 
@@ -28,7 +28,7 @@ A flow doesn't have to be complete at once. Draw it rough but end to end, then f
 
 ## Install
 
-You need [Claude Code](https://code.claude.com) and [Node.js](https://nodejs.org) (the checker runs on Node). The Figma connector is only needed to draw or read flows in Figma.
+You need [Claude Code](https://code.claude.com) and [Node.js](https://nodejs.org) (the checker runs on Node). To see if you have them, type `claude --version` and `node --version` in a terminal; each prints a version number. The Figma connector is only needed to draw or read flows in Figma.
 
 Commands starting with `/plugin` are typed inside a Claude Code session. Commands starting with `claude plugin` are typed in a terminal.
 
@@ -38,7 +38,7 @@ Commands starting with `/plugin` are typed inside a Claude Code session. Command
 /plugin install casa --marketplace okanhalis/casa-flow
 ```
 
-Then start a new session, or run `/reload-plugins`.
+Then start a new session (quit Claude Code and run `claude` again), or type `/reload-plugins` inside the session.
 
 On older Claude Code versions, add the marketplace first:
 
@@ -54,7 +54,7 @@ claude plugin marketplace add ~/casa-flow
 claude plugin install casa@casa-flow
 ```
 
-Then start a new session. Claude Code reads the plugin from this folder, so keep it where it is: if you move or delete it, the plugin stops loading. To update, put the new version's files in the same folder, then start a new session or run `/reload-plugins`.
+If you put the folder somewhere else, such as Downloads, use its path instead of `~/casa-flow` (`~` is your home folder). Then start a new session: quit Claude Code and run `claude` again. Claude Code reads the plugin from this folder, so keep it where it is: if you move or delete it, the plugin stops loading. To update, put the new version's files in the same folder, then start a new session or run `/reload-plugins`.
 
 You can also just open Claude Code in the folder and say "set this up so I can use it".
 
@@ -95,6 +95,8 @@ c | C2 | If the details are correct | → S3
 c | C3 | If they are not correct | → S1
 s | S3 | Home: signed in | → end
 ```
+
+To check a flow by hand, save it as a text file and run `node <folder>/skills/flow/casa-lint.js flow.txt`, where `<folder>` is where the repo is (such as `~/casa-flow`). It prints `OK`, or a WARN or ERROR line per problem.
 
 See [`examples/login-signup.md`](examples/login-signup.md) for a full run in three passes: from one request to a 61-box flow (the picture above is pass 2).
 

@@ -19,10 +19,13 @@ src.split('\n').forEach((raw, i) => {
     return;
   }
   const [kind, tag, text, ...rest] = cells;
-  const to = rest.join('|').replace(/→|->/g, '').split('|').map(s => s.trim()).filter(Boolean).map(t => /^end$/i.test(t) ? 'end' : t);
+  // "then S3": a story step, one state the UI plays right after another (rule 1).
+  const cellsTo = rest.join('|').replace(/→|->/g, '').split('|').map(s => s.trim()).filter(Boolean);
+  const story = new Set(cellsTo.filter(t => /^then\s+\S/i.test(t)).map(t => t.replace(/^then\s+/i, '')));
+  const to = cellsTo.map(t => t.replace(/^then\s+/i, '')).map(t => /^end$/i.test(t) ? 'end' : t);
   if (rest.length && !/^(→|->)/.test(rest[0])) say('WARN', `${tag}: no "→" before its next boxes; is there a "|" inside its text?`);
   if (by[tag]) { say('ERROR', `duplicate tag ${tag}`); return; }
-  const n = { kind: kind.toLowerCase(), tag, text, to };
+  const n = { kind: kind.toLowerCase(), tag, text, to, story };
   N.push(n); by[tag] = n;
 });
 if (!N.length) say('ERROR', 'no boxes found; write one box per line: kind | Tag | text | → next');
@@ -34,8 +37,11 @@ for (const n of N) {
   for (const t of n.to) {
     if (t !== 'end' && !by[t]) { say('ERROR', `${n.tag} → ${t}: no box ${t}`); dangling.add(n.tag); continue; }
     const k = kindOf(t);
-    if (n.kind === 's' && k === 's') say('ERROR', `${n.tag} → ${t}: two states connect directly (rule 1); put an action or a condition between them`);
-    if (n.kind === 'a' && k === 'a') say('ERROR', `${n.tag} → ${t}: two actions connect directly (rule 1)`);
+    if (n.story.has(t)) {
+      if (n.kind !== 's' || k !== 's') say('ERROR', `${n.tag} → then ${t}: "then" joins two states only, a story step the UI plays one after another (rule 1)`);
+      else if (n.to.length > 1) say('ERROR', `${n.tag} → then ${t}: a story step leads to one next state; put other branches after it (rule 1)`);
+    } else if (n.kind === 's' && k === 's') say('ERROR', `${n.tag} → ${t}: two states connect directly (rule 1); put an action or a condition between them, or write "→ then ${t}" if the UI plays them one after another as a story`);
+    if (n.kind === 'a' && k === 'a' && !n.story.has(t)) say('ERROR', `${n.tag} → ${t}: two actions connect directly (rule 1)`);
   }
   if (n.kind === 'a') {
     const next = n.to.filter(t => t !== 'end');

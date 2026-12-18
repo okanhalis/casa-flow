@@ -11,7 +11,7 @@ Needs the Figma MCP connector. Load the `figma-use` skill before `use_figma`, an
    - `unknownKinds > 0`: set those kinds from a screenshot.
    - `duplicateTags`: two boxes share a tag; ask the user which is which.
    - A box with `→ ?` had no arrow: look at the screenshot.
-5. Run the checker on the lines, then reply as SKILL.md says.
+5. Run the checker on the lines, then reply as SKILL.md says. Arrows carry no `then`: if a state → state ERROR is a story step the UI plays one after another, add `then` to that line before checking, and say so.
 
 ## Draw a flow (writes to the user's file)
 
